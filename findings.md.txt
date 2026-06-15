@@ -1,0 +1,47 @@
+# Findings
+
+## Finding 1 - Container executando como root
+
+Severidade: Média/Alta
+
+Descrição:
+O container estava sendo executado com privilégios de root (UID 0), aumentando o impacto potencial em caso de comprometimento.
+
+Recomendação:
+Executar containers utilizando usuários não privilegiados.
+
+---
+
+## Finding 2 - Uso da tag latest
+
+Severidade: Baixa
+
+Descrição:
+A imagem utilizava a tag latest, dificultando auditoria e controle de versões.
+
+Recomendação:
+Utilizar versões fixas e controladas.
+
+---
+
+## Finding 3 - Alta quantidade de vulnerabilidades
+
+Severidade: Alta
+
+Descrição:
+A imagem nginx apresentou 232 vulnerabilidades identificadas pelo Trivy, incluindo vulnerabilidades críticas.
+
+Recomendação:
+Atualizar imagens e reduzir dependências desnecessárias.
+
+---
+
+## Finding 4 - Redução de vulnerabilidades com Alpine
+
+Severidade: Informativa
+
+Descrição:
+A migração para nginx:alpine reduziu as vulnerabilidades de 232 para 31, eliminando completamente as vulnerabilidades críticas.
+
+Recomendação:
+Priorizar imagens minimalistas quando possível.
