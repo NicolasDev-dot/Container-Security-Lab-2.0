@@ -1,0 +1,9 @@
+nginx:         236 vulnerabilidades
+Critical:      2
+High:          33
+
+nginx:alpine:   31 vulnerabilidades
+Critical:       0
+High:           3
+
+Redução: ~84% das vulnerabilidades
