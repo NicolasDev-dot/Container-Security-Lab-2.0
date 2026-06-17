@@ -1,0 +1,136 @@
+🐳🔒 Portfólio DevSecOps — Hardening de Containers e Análise de Vulnerabilidades
+📌 Visão Geral do Projeto
+
+Este projeto tem como objetivo demonstrar uma abordagem prática de DevSecOps aplicada a containers Docker, com foco em:
+
+Segurança de imagens
+Análise de vulnerabilidades
+Hardening de containers
+Debug de runtime
+Boas práticas de segurança em ambientes de containerização
+
+O laboratório simula um cenário real de engenharia de segurança em nuvem, onde aplicações são analisadas, testadas e endurecidas antes de serem promovidas para ambientes produtivos.
+
+🎯 Objetivos Técnicos
+Implementar e executar containers Docker na prática
+Realizar análise de vulnerabilidades em imagens com Trivy
+Comparar diferentes versões de imagens (nginx:latest vs nginx:alpine)
+Aplicar técnicas básicas de hardening em containers
+Investigar falhas de execução e lifecycle de containers
+Compreender limitações de segurança no nível de Dockerfile
+Simular práticas de Shift Left Security
+🧰 Tecnologias Utilizadas
+Docker Engine 🐳
+Nginx (alpine image)
+Trivy (Aqua Security)
+Windows 11 (PowerShell)
+Git & GitHub
+Conceitos de DevSecOps e Cloud Security
+🔍 Etapa 1 — Deploy da Aplicação em Container
+
+Foi realizado o deploy de um container Nginx utilizando Docker:
+
+docker run -d --name meu-nginx -p 8080:80 nginx
+
+A aplicação foi acessada com sucesso via navegador:
+
+http://localhost:8080
+
+✔ Container funcional e exposto corretamente
+
+🔐 Etapa 2 — Análise de Vulnerabilidades com Trivy
+
+Foi executado o scanner Trivy para análise da imagem Docker:
+
+trivy image nginx:latest
+Resultados obtidos:
+232 vulnerabilidades identificadas na imagem nginx:latest
+Redução significativa ao migrar para nginx:alpine
+Identificação de falhas críticas e de alta severidade
+Comparativo de segurança:
+Imagem	Total de Vulnerabilidades	Críticas	Altas
+nginx:latest	232	2	33
+nginx:alpine	31	0	3
+
+✔ Evidência clara de redução de superfície de ataque
+
+🧱 Etapa 3 — Hardening de Container
+
+Foi criado um Dockerfile para aplicar melhorias de segurança:
+
+FROM nginx:alpine
+
+EXPOSE 8080
+Tentativa de hardening:
+Redução da complexidade da imagem
+Remoção de configurações desnecessárias
+Teste de execução com restrição de usuário
+⚠️ Etapa 4 — Análise de Comportamento em Runtime
+
+Durante os testes de hardening, foi identificado que:
+
+A aplicação Nginx requer permissões elevadas durante o startup
+A tentativa de execução como usuário não-root causou falha de inicialização
+O container encerrava imediatamente com status Exited (1)
+Resultado observado:
+whoami → root
+🧠 Aprendizados de Segurança
+
+Este laboratório evidenciou um princípio fundamental de DevSecOps:
+
+A segurança em containers não deve ser aplicada apenas no Dockerfile, mas sim em múltiplas camadas da arquitetura.
+
+Principais aprendizados:
+Nem todas as imagens suportam execução non-root diretamente
+Hardening deve considerar o comportamento da aplicação
+Segurança efetiva exige abordagem em camadas:
+Build (Dockerfile)
+Runtime (Docker/Kubernetes)
+Orquestração (Kubernetes SecurityContext)
+🧪 Etapa 5 — Debug e Lifecycle de Containers
+
+Foram analisados cenários reais de:
+
+Containers em estado Exited (1)
+Conflitos de nomes de containers
+Falhas de inicialização de processos
+Diferença entre imagem e container em execução
+
+✔ Consolidação de conhecimento em lifecycle de containers
+
+🔒 Princípios de Segurança Aplicados
+Shift Left Security
+Vulnerability Scanning (Trivy)
+Least Privilege (conceitual)
+Container Image Hardening
+Runtime Behavior Analysis
+Secure Image Selection (Alpine vs Latest)
+📊 Resultados Finais
+
+✔ Deploy de container funcional
+✔ Identificação de vulnerabilidades reais
+✔ Comparação de segurança entre imagens
+✔ Tentativa de hardening aplicada
+✔ Análise de falhas de execução
+✔ Entendimento de limitações de segurança em Docker
+
+🚀 Conclusão
+
+Este projeto demonstra uma simulação realista de atividades de um profissional de DevSecOps / Cloud Security, incluindo análise, mitigação e compreensão de riscos em containers.
+
+O principal aprendizado é que:
+
+Segurança eficaz em containers não depende apenas de configurações isoladas, mas de uma arquitetura de segurança em múltiplas camadas.
+
+📌 Próximos Passos
+
+Evolução planejada do laboratório:
+
+Kubernetes Hardening (Pod Security Standards)
+RBAC e Identity Management
+Network Policies (Zero Trust Model)
+CI/CD com Trivy automatizado
+Image Signing (Cosign / Notary)
+👨‍💻 Autor
+
+Projeto prático de estudo em DevSecOps e Cloud Security, focado em aprendizado hands-on e preparação para mercado de trabalho em Cloud.
